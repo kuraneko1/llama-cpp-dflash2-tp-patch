@@ -20,9 +20,13 @@ ggml/src/ggml-backend-meta.cpp:587: GGML_ASSERT(src_ss[0].axis != GGML_BACKEND_S
 ## 使い方
 
 ```bash
+# 1. このパッチリポとllama.cppを両方cloneする
+git clone https://github.com/kuraneko1/llama-cpp-dflash2-tp-patch
 git clone https://github.com/ggml-org/llama.cpp
+
+# 2. llama.cppにパッチを当てる
 cd llama.cpp
-git apply /path/to/0001-dflash2-tensor-parallel.patch
+git apply ../llama-cpp-dflash2-tp-patch/0001-dflash2-tensor-parallel.patch
 
 # ビルド（例: CUDA）
 cmake -B build -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release
