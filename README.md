@@ -17,6 +17,20 @@ ggml/src/ggml-backend-meta.cpp:587: GGML_ASSERT(src_ss[0].axis != GGML_BACKEND_S
 
 ベースコミット: `bc90d55100b3b1f2b3c285d88bbc1b927d6a4033` (ggml-org/llama.cpp)
 
+## 前提
+
+- GPU 2枚（テンソル並列用）
+- モデル: [meta-models/Muse-Glimmer-1.5-30B-GGUF](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF)
+  から本体 `Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf`（15.7GB）と
+  ドラフター `dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf`（1.9GB）をダウンロード
+
+```bash
+hf download meta-models/Muse-Glimmer-1.5-30B-GGUF \
+  Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf \
+  dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf \
+  --local-dir ./models
+```
+
 ## 使い方
 
 ```bash
@@ -32,11 +46,11 @@ git apply ../llama-cpp-dflash2-tp-patch/0001-dflash2-tensor-parallel.patch
 cmake -B build -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j --target llama-server llama-cli
 
-# 実行（2GPU、TP + DFlash-2）
+# 実行（2GPU、TP + DFlash-2。モデルは上の前提で ./models にある想定）
 ./build/bin/llama-server \
-  -m Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf \
+  -m ../models/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf \
   --spec-type draft-dflash2 \
-  --spec-draft-model dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf \
+  --spec-draft-model ../models/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf \
   -ngl 99 --fit off --split-mode tensor \
   -c 262144 -np 1 -fa on --jinja \
   --host 0.0.0.0 --port 8080
