@@ -33,8 +33,8 @@ cmake --build build -j --target llama-server llama-cli
   -m Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf \
   --spec-type draft-dflash2 \
   --spec-draft-model dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf \
-  -ngl 99 --split-mode tensor \
-  -c 262144 -fa on --jinja \
+  -ngl 99 --fit off --split-mode tensor \
+  -c 262144 -np 1 -fa on --jinja \
   --host 0.0.0.0 --port 8080
 ```
 
