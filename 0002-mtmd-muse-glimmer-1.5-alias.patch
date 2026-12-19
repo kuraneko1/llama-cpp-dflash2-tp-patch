@@ -1,0 +1,12 @@
+diff --git a/tools/mtmd/mtmd-impl.h b/tools/mtmd/mtmd-impl.h
+index 99677a540..b937a4bab 100644
+--- a/tools/mtmd/mtmd-impl.h
++++ b/tools/mtmd/mtmd-impl.h
+@@ -755,6 +755,7 @@ static std::map<projector_type, std::string> PROJECTOR_TYPE_NAMES = {
+ };
+ 
+ static projector_type projector_type_from_string(const std::string & str) {
++    if (str == "muse-glimmer-1.5") { return PROJECTOR_TYPE_MUSE_GLIMMER; }
+     for (const auto & pair : PROJECTOR_TYPE_NAMES) {
+         if (pair.second == str) {
+             return pair.first;
